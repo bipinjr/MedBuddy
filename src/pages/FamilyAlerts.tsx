@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
@@ -94,7 +94,7 @@ const FamilyAlerts = () => {
 
   useEffect(() => { fetchMembers(); }, []);
 
-  const fetchAlerts = async () => {
+  const fetchAlerts = useCallback(async () => {
     if (!patientId) return;
     setAlertsLoading(true);
     const { data } = await supabase
@@ -105,11 +105,11 @@ const FamilyAlerts = () => {
       .limit(50);
     setAlerts((data as AlertHistoryItem[]) || []);
     setAlertsLoading(false);
-  };
+  }, [patientId]);
 
   useEffect(() => {
     if (tab === "history" && patientId) fetchAlerts();
-  }, [tab, patientId]);
+  }, [tab, patientId, fetchAlerts]);
 
   // Realtime subscription for new alerts
   useEffect(() => {
@@ -123,7 +123,7 @@ const FamilyAlerts = () => {
       )
       .subscribe();
     return () => { supabase.removeChannel(channel); };
-  }, [patientId, tab]);
+  }, [patientId, tab, fetchAlerts]);
 
   const alertTypeLabel = (type: string) => {
     const map: Record<string, string> = {

@@ -1,4 +1,4 @@
-project_id = "baootqatwkhxnkpxeuht"
+project_id = "ccnjsyyroqkzcpphfcqg"
 
 [functions.extract-prescription]
 verify_jwt = false

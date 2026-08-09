@@ -54,13 +54,28 @@ const DashboardLayout = ({ children }: Props) => {
   const [unreadCount, setUnreadCount] = useState(0);
 
   useEffect(() => {
+    const demoUserStr = localStorage.getItem("medbuddy_demo_user");
+    if (demoUserStr) {
+      try {
+        const demoUser = JSON.parse(demoUserStr);
+        setUser(demoUser);
+        setPatientLanguage(demoUser.user_metadata?.language || "en");
+        setLoading(false);
+        return;
+      } catch (e) {
+        console.warn("Failed to parse demo user data", e);
+      }
+    }
+
     const { data: listener } = supabase.auth.onAuthStateChange((_event, session) => {
-      if (!session) navigate("/auth");
-      else { setUser(session.user); setLoading(false); }
+      if (!session && !localStorage.getItem("medbuddy_demo_user")) navigate("/auth");
+      else if (session) { setUser(session.user); setLoading(false); }
     });
     supabase.auth.getSession().then(({ data }) => {
-      if (!data.session) navigate("/auth");
-      else { setUser(data.session.user); setLoading(false); }
+      if (!data.session && !localStorage.getItem("medbuddy_demo_user")) navigate("/auth");
+      else if (data.session) { setUser(data.session.user); setLoading(false); }
+    }).catch(() => {
+      if (!localStorage.getItem("medbuddy_demo_user")) navigate("/auth");
     });
     return () => listener.subscription.unsubscribe();
   }, [navigate]);

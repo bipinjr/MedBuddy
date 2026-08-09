@@ -109,7 +109,3 @@ Applies to:
 | Auth         | Supabase Auth |
 | Notifications| Email (Nodemailer), Twilio |
 | AI Logic     | Prescription parsing |
-
----
-
-## 🔄 System Architecture

@@ -413,42 +413,17 @@ const Landing = () => {
       </section>
 
       {/* Footer */}
-      <footer className="border-t py-12 bg-card">
-        <div className="container">
-          <div className="grid md:grid-cols-4 gap-8 mb-8">
-            <div>
-              <p className="text-xl font-extrabold mb-3">
-                <span className="gradient-text">Med</span>Buddy 💊
-              </p>
-              <p className="text-muted-foreground text-sm">
-                AI-powered medicine reminders for elderly Indian patients and their families.
-              </p>
-            </div>
-            <div>
-              <p className="font-bold mb-3">Product</p>
-              <ul className="space-y-2 text-sm text-muted-foreground">
-                <li className="hover:text-foreground cursor-pointer">Features</li>
-                <li className="hover:text-foreground cursor-pointer">How it Works</li>
-                <li className="hover:text-foreground cursor-pointer">Pricing</li>
-              </ul>
-            </div>
-            <div>
-              <p className="font-bold mb-3">Support</p>
-              <ul className="space-y-2 text-sm text-muted-foreground">
-                <li className="hover:text-foreground cursor-pointer">Help Center</li>
-                <li className="hover:text-foreground cursor-pointer">Contact Us</li>
-                <li className="hover:text-foreground cursor-pointer">FAQ</li>
-              </ul>
-            </div>
-            <div>
-              <p className="font-bold mb-3">Legal</p>
-              <ul className="space-y-2 text-sm text-muted-foreground">
-                <li className="hover:text-foreground cursor-pointer">Privacy Policy</li>
-                <li className="hover:text-foreground cursor-pointer">Terms of Service</li>
-              </ul>
-            </div>
+      <footer className="border-t py-8 bg-card">
+        <div className="container flex flex-col md:flex-row items-center justify-between gap-4">
+          <div className="text-center md:text-left">
+            <p className="text-xl font-extrabold mb-1">
+              <span className="gradient-text">Med</span>Buddy 💊
+            </p>
+            <p className="text-muted-foreground text-sm">
+              AI-powered medicine reminders for elderly Indian patients and their families.
+            </p>
           </div>
-          <div className="border-t pt-6 text-center text-sm text-muted-foreground">
+          <div className="text-center md:text-right text-sm text-muted-foreground">
             <p>© 2026 MedBuddy. Made with ❤️ for healthier Indian families.</p>
           </div>
         </div>

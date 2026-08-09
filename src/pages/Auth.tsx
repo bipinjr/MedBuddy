@@ -73,11 +73,65 @@ const Auth = () => {
   };
 
   const handleGoogleLogin = async () => {
-    const { error } = await supabase.auth.signInWithOAuth({
-      provider: "google",
-      options: { redirectTo: `${window.location.origin}/onboarding` },
-    });
-    if (error) toast.error(error.message);
+    setLoading(true);
+    try {
+      const url = import.meta.env.VITE_SUPABASE_URL;
+      if (!url || url.includes("placeholder")) {
+        toast.error("Please configure your actual Supabase URL & Key in .env to enable Google login.");
+        return;
+      }
+      const { error } = await supabase.auth.signInWithOAuth({
+        provider: "google",
+        options: { redirectTo: `${window.location.origin}/onboarding` },
+      });
+      if (error) {
+        toast.error(error.message || "Google authentication failed. Ensure Google OAuth is enabled in your Supabase dashboard.");
+      }
+    } catch (err: any) {
+      toast.error(err.message || "Google login failed");
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const handlePanelMemberLogin = async () => {
+    setLoading(true);
+    try {
+      const email = import.meta.env.VITE_PANEL_MEMBER_EMAIL || "";
+      const password = import.meta.env.VITE_PANEL_MEMBER_PASSWORD || "";
+
+      if (!email || !password) {
+        toast.error("Panel member quick login is not configured. Please set VITE_PANEL_MEMBER_EMAIL and VITE_PANEL_MEMBER_PASSWORD.");
+        return;
+      }
+
+      const { error } = await supabase.auth.signInWithPassword({
+        email,
+        password,
+      });
+
+      if (error) throw error;
+      toast.success("Panel member logged in successfully.");
+      navigate("/dashboard");
+    } catch (err: any) {
+      toast.error(err.message || "Panel member login failed");
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const handleDemoMode = () => {
+    const demoUser = {
+      id: "demo-user-123",
+      email: "demo@medbuddy.app",
+      user_metadata: {
+        name: "Demo Friend",
+        language: "en",
+      },
+    };
+    localStorage.setItem("medbuddy_demo_user", JSON.stringify(demoUser));
+    toast.success("Welcome to MedBuddy Demo Mode! 🎉");
+    navigate("/dashboard");
   };
 
   return (
@@ -96,6 +150,15 @@ const Auth = () => {
           <p className="text-muted-foreground text-lg">
             {tab === "login" ? "Welcome back! We missed you." : "Join the MedBuddy family 🤗"}
           </p>
+        </div>
+
+        {/* Instant Demo Access Banner */}
+        <div className="bg-primary/10 border border-primary/20 rounded-2xl p-4 mb-6 text-center">
+          <p className="font-bold text-sm text-foreground mb-1">No Supabase account right now?</p>
+          <p className="text-xs text-muted-foreground mb-3">Explore the full app instantly in Guest Demo Mode!</p>
+          <Button variant="hero" className="w-full" size="default" onClick={handleDemoMode}>
+            🚀 Explore Demo Mode (Guest Access)
+          </Button>
         </div>
 
         {/* Tabs */}
@@ -134,6 +197,16 @@ const Auth = () => {
               <path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/>
             </svg>
             Continue with Google
+          </Button>
+
+          <Button
+            variant="secondary"
+            className="w-full mb-6"
+            size="lg"
+            onClick={handlePanelMemberLogin}
+            disabled={loading}
+          >
+            Quick Panel Member Login
           </Button>
 
           <div className="flex items-center gap-4 mb-6">
